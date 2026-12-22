@@ -1,0 +1,21 @@
+# main 에 push 하면 zzun.world 배포(talk 저장소)를 돌려 달라고 알림만 보냄
+name: notify-talk
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          TOKEN: ${{ secrets.TALK_DISPATCH_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::warning::Secret TALK_DISPATCH_TOKEN 이 아직 없어서 알림을 못 보냈어요"; exit 0; fi
+          code=$(curl -sS -m 30 --retry 3 -o /dev/null -w '%{http_code}' -X POST "https://api.github.com/repos/$OWNER/talk/dispatches" \
+            -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" -d '{"event_type":"site-updated"}')
+          if [ "$code" != 204 ]; then echo "::error::talk 에 알림을 못 보냈어요 (HTTP $code). 토큰 기한과 권한을 확인해 주세요"; exit 1; fi
+          echo "보냄"

@@ -18,13 +18,9 @@
 - **링크로 사진 넣기**: 파일 대신 이미지 주소(구글 드라이브·드롭박스 공유 링크 포함)로 사진을 넣으면 임시저장·HTML 파일이 훨씬 가벼워집니다.
 - **임시저장**: 작업을 이름 붙여 이 브라우저(IndexedDB)에 저장하고 다시 불러올 수 있습니다. 작업 중 내용도 자동 저장됩니다. 서버로 보내지 않습니다.
 
-## 배포 (GitHub Pages)
+## 배포
 
-빌드 과정 없이 파일 그대로 배포됩니다.
-
-1. 저장소 **Settings → Pages**
-2. **Source**: `Deploy from a branch`, **Branch**: `main` / `/ (root)` → Save
-3. 잠시 후 `https://s2ndrome.github.io/4layout/` 에서 열립니다.
+main 에 push 하면 `https://zzun.world/4layout/` 에 자동으로 올라갑니다 (`.github/workflows/notify-talk.yml`).
 
 로컬에서 보려면: `python3 -m http.server` 후 `http://localhost:8000`
 
